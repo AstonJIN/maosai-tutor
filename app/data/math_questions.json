@@ -1,0 +1,158 @@
+[
+    {
+        "topic": "专题(1)：集合、命题、不等式",
+        "category": "基础练",
+        "question": "已知 $a, b \\in R$, 且 $ab \\neq 0$, 则 “$a > b$” 是 “$\\frac{1}{a} < \\frac{1}{b}$” 成立的什么条件？",
+        "options": [
+            "A. 充分非必要条件",
+            "B. 必要非充分条件",
+            "C. 充要条件",
+            "D. 既非充分又非必要条件"
+        ],
+        "answer": "D",
+        "explanation": "当 $a=1, b=-1$ 时, $a>b$ 成立, 但 $\\frac{1}{1} < \\frac{1}{-1}$ 即 $1 < -1$ 不成立, 故不充分; 当 $a=-1, b=1$ 时, $\\frac{1}{a} < \\frac{1}{b}$ 成立, 但 $a>b$ 不成立, 故不必要。"
+    },
+    {
+        "topic": "专题(1)：集合、命题、不等式",
+        "category": "基础练",
+        "question": "已知集合 $M = \\{x | x^2 - 3x + 2 = 0\\}, N = \\{x | x^2 - x = 0\\}$, 则 $M \\cap N = $",
+        "options": [
+            "A. $\\{1\\}$",
+            "B. $\\{2\\}$",
+            "C. $\\{0, 1\\}$",
+            "D. $\\{0, 1, 2\\}$"
+        ],
+        "answer": "A",
+        "explanation": "$M = \\{1, 2\\}, N = \\{0, 1\\}$，故其交集为 $\\{1\\}$。"
+    },
+    {
+        "topic": "专题(1)：集合、命题、不等式",
+        "category": "基础练",
+        "question": "命题 “存在 $x \\in R, x^2 + 2x + 5 = 0$” 的否定是",
+        "options": [
+            "A. 不存在 $x \\in R, x^2 + 2x + 5 = 0$",
+            "B. 存在 $x \\in R, x^2 + 2x + 5 \\neq 0$",
+            "C. 任意 $x \\in R, x^2 + 2x + 5 \\neq 0$",
+            "D. 任意 $x \\in R, x^2 + 2x + 5 = 0$"
+        ],
+        "answer": "C",
+        "explanation": "特称命题的否定是全称命题，即将 “存在” 改为 “任意”，并否定结论。"
+    },
+    {
+        "topic": "专题(2)：函数的图像与性质",
+        "category": "基础练",
+        "question": "函数 $f(x) = \\sqrt{x+1} + \\frac{1}{x}$ 的定义域是",
+        "options": [
+            "A. $[-1, +\\infty)$",
+            "B. $(-1, 0) \\cup (0, +\\infty)$",
+            "C. $[-1, 0) \\cup (0, +\\infty)$",
+            "D. $(0, +\\infty)$"
+        ],
+        "answer": "C",
+        "explanation": "由 $x+1 \\ge 0$ 且 $x \\neq 0$ 得 $x \\ge -1$ 且 $x \\neq 0$。"
+    },
+    {
+        "topic": "专题(2)：函数的图像与性质",
+        "category": "基础练",
+        "question": "若函数 $f(x) = x^2 + (a-1)x + 1$ 在区间 $[1, +\\infty)$ 上是严格增函数，则实数 $a$ 的取值范围为",
+        "options": [
+            "A. $a \\ge -1$",
+            "B. $a \\le -1$",
+            "C. $a \\ge 1$",
+            "   D. $a \\le 1$"
+        ],
+        "answer": "A",
+        "explanation": "对称轴 $x = -\\frac{a-1}{2}$，要使在 $[1, +\\infty)$ 上递增，需 $-\\frac{a-1}{2} \\le 1 \\Rightarrow a-1 \\ge -2 \\Rightarrow a \\ge -1$。"
+    },
+    {
+        "topic": "专题(2)：函数的图像与性质",
+        "category": "基础练",
+        "question": "若 $y = f(x)$ 是定义在 $R$ 上的奇函数，则 $f(0) = $",
+        "options": [
+            "A. 1",
+            "B. -1",
+            "C. 0",
+            "D. 无法确定"
+        ],
+        "answer": "C",
+        "explanation": "定义在 $R$ 上的奇函数必满足 $f(0)=0$。"
+    },
+    {
+        "topic": "专题(3)：三角恒等变形和三角函数的图像与性质",
+        "category": "基础练",
+        "question": "若 $\\tan \\alpha = 2$, 则 $\\frac{\\sin \\alpha + \\cos \\alpha}{\\sin \\alpha - \\cos \\alpha} = $",
+        "options": [
+            "A. 3",
+            "B. 2",
+            "C. 1",
+            "D. $\\frac{1}{3}$"
+        ],
+        "answer": "A",
+        "explanation": "分子分母同时除以 $\\cos \\alpha$ 得 $\\frac{\\tan \\alpha + 1}{\\tan \\alpha - 1} = \\frac{2+1}{2-1} = 3$。"
+    },
+    {
+        "topic": "专题(3)：三角恒等变形和三角函数的图像与性质",
+        "category": "基础练",
+        "question": "将函数 $y = \\sin x$ 的图像向左平移 $\\frac{\\pi}{3}$ 个单位，所得图像的解析式为",
+        "options": [
+            "A. $y = \\sin(x - \\frac{\\pi}{3})$",
+            "B. $y = \\sin(x + \\frac{\\pi}{3})$",
+            "C. $y = \\cos(x + \\frac{\\pi}{3})$",
+            "D. $y = \\cos(x - \\frac{\\pi}{3})$"
+        ],
+        "answer": "B",
+        "explanation": "向左平移 $h$ 个单位即 $x \\to x+h$。"
+    },
+    {
+        "topic": "专题(3)：三角恒等变形和三角函数的图像与性质",
+        "category": "基础练",
+        "question": "函数 $f(x) = \\sin 3x + \\cos 3x$ 的最小正周期为",
+        "options": [
+            "A. $2\\pi$",
+            "B. $\\frac{2\\pi}{3}$",
+            "C. $\\pi$",
+            "D. $\\frac{\\pi}{3}$"
+        ],
+        "answer": "B",
+        "explanation": "$T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{3}$。"
+    },
+    {
+        "topic": "专题(4)：平面向量",
+        "category": "基础练",
+        "question": "已知向量 $\\vec{a} = (1, 2), \\vec{b} = (x, 1)$, 若 $\\vec{a} \\perp \\vec{b}$, 则 $x = $",
+        "options": [
+            "A. 2",
+            "B. -2",
+            "C. $\\frac{1}{2}$",
+            "D. $-\\frac{1}{2}$"
+        ],
+        "answer": "B",
+        "explanation": "由 $\\vec{a} \\cdot \\vec{b} = 0$ 得 $1 \\cdot x + 2 \\cdot 1 = 0$, 解得 $x = -2$。"
+    },
+    {
+        "topic": "专题(4)：平面向量",
+        "category": "基础练",
+        "question": "若平面向量 $\\vec{a} = (1, x)$ 和 $\\vec{b} = (x, 4)$ 互相平行，则 $x = $",
+        "options": [
+            "A. 2",
+            "B. -2",
+            "C. $\\pm 2$",
+            "D. 0"
+        ],
+        "answer": "C",
+        "explanation": "平行条件 $x_1 y_2 - x_2 y_1 = 0 \\Rightarrow 1 \\cdot 4 - x^2 = 0 \\Rightarrow x = \\pm 2$。"
+    },
+    {
+        "topic": "专题(4)：平面向量",
+        "category": "基础练",
+        "question": "已知 $|\\vec{a}| = 1, |\\vec{b}| = 2$, $\\langle \\vec{a}, \\vec{b} \\rangle = 60^\\circ$, 则 $\\vec{a} \\cdot \\vec{b} = $",
+        "options": [
+            "A. 1",
+            "B. 2",
+            "C. $\\frac{1}{2}$",
+            "D. $\\sqrt{3}$"
+        ],
+        "answer": "A",
+        "explanation": "$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = 1 \\cdot 2 \\cdot \\frac{1}{2} = 1$。"
+    }
+]

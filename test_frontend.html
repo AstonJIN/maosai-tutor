@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Debug</title>
+</head>
+<body>
+    <h1>Testing Frontend Issues</h1>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        // Test 1: Check if knowledge tree API works
+        fetch('http://127.0.0.1:8000/knowledge/tree')
+            .then(r => r.json())
+            .then(data => {
+                output.innerHTML += '<p>✅ Knowledge Tree API: ' + Object.keys(data).length + ' subjects</p>';
+            })
+            .catch(e => {
+                output.innerHTML += '<p>❌ Knowledge Tree API Error: ' + e.message + '</p>';
+            });
+
+        // Test 2: Check RAG status
+        fetch('http://127.0.0.1:8000/rag/status')
+            .then(r => r.json())
+            .then(data => {
+                output.innerHTML += '<p>✅ RAG Status: ' + data.document_count + ' docs, ' + data.topics + ' topics</p>';
+            })
+            .catch(e => {
+                output.innerHTML += '<p>❌ RAG Status Error: ' + e.message + '</p>';
+            });
+
+        // Test 3: Check quick actions
+        fetch('http://127.0.0.1:8000/knowledge/quick_actions')
+            .then(r => r.json())
+            .then(data => {
+                output.innerHTML += '<p>✅ Quick Actions: ' + data.length + ' items</p>';
+            })
+            .catch(e => {
+                output.innerHTML += '<p>❌ Quick Actions Error: ' + e.message + '</p>';
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pkill -f \"uvicorn app.main:app\")",
+      "Bash(xargs kill:*)",
+      "Bash(node -c /Users/jance/Downloads/maosai_tutor_proto/app/static/app.js)",
+      "Bash(grep -n \"^    }$\" /Users/jance/Downloads/maosai_tutor_proto/app/static/app.js)",
+      "Bash(node --check /Users/jance/Downloads/maosai_tutor_proto/app/static/app.js)",
+      "Bash(python /Users/jance/Downloads/maosai_tutor_proto/run.py)",
+      "Bash(find . -type d -name \"__pycache__\" -exec rm -rf {} +)",
+      "Bash(find . -name \"*.pyc\" -delete)",
+      "Bash(open -a \"Google Chrome\" http://127.0.0.1:8000)",
+      "Bash(open -a \"Google Chrome\" /Users/jance/Downloads/maosai_tutor_proto/test_frontend.html)",
+      "Bash(open /Users/jance/Downloads/maosai_tutor_proto/test_frontend.html)",
+      "Bash(open -a \"Google Chrome\" /Users/jance/Downloads/maosai_tutor_proto/debug_frontend.html)",
+      "Bash(open /Users/jance/Downloads/maosai_tutor_proto/debug_frontend.html)",
+      "Bash(grep -n \"^[^/].*[^/]/$\" app/static/app.js)",
+      "Bash(open -a \"Google Chrome\" /Users/jance/Downloads/maosai_tutor_proto/test_simple.html)",
+      "Bash(open /Users/jance/Downloads/maosai_tutor_proto/test_simple.html)",
+      "Bash(chmod +x /Users/jance/Downloads/maosai_tutor_proto/diagnose.sh)",
+      "Bash(/Users/jance/Downloads/maosai_tutor_proto/diagnose.sh)"
+    ]
+  }
+}

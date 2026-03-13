@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .tree-item { padding: 8px; cursor: pointer; }
+        .tree-item:hover { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Knowledge Tree Test</h1>
+    <div id="treeContainer"></div>
+
+    <script>
+        // Test knowledge tree loading
+        fetch('http://127.0.0.1:8000/knowledge/tree')
+            .then(r => r.json())
+            .then(tree => {
+                console.log('Tree loaded:', tree);
+                const container = document.getElementById('treeContainer');
+
+                for (const [subject, chapters] of Object.entries(tree)) {
+                    const subjectDiv = document.createElement('div');
+                    subjectDiv.className = 'tree-item';
+                    subjectDiv.style.fontWeight = 'bold';
+                    subjectDiv.textContent = subject;
+                    container.appendChild(subjectDiv);
+
+                    for (const [chapter, sections] of Object.entries(chapters)) {
+                        const chapterDiv = document.createElement('div');
+                        chapterDiv.className = 'tree-item';
+                        chapterDiv.style.marginLeft = '20px';
+                        chapterDiv.textContent = chapter;
+                        container.appendChild(chapterDiv);
+
+                        for (const [section, points] of Object.entries(sections)) {
+                            const sectionDiv = document.createElement('div');
+                            sectionDiv.className = 'tree-item';
+                            sectionDiv.style.marginLeft = '40px';
+                            sectionDiv.textContent = section + ' (' + points.length + ' points)';
+                            container.appendChild(sectionDiv);
+                        }
+                    }
+                }
+            })
+            .catch(e => {
+                console.error('Error:', e);
+                document.getElementById('treeContainer').innerHTML = '<p style="color:red;">Error: ' + e.message + '</p>';
+            });
+    </script>
+</body>
+</html>

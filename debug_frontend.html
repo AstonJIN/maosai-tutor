@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Debug - Console Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Frontend Debug Console</h1>
+    <div id="log"></div>
+
+    <script>
+        const log = document.getElementById('log');
+
+        function addLog(msg, type = 'info') {
+            const p = document.createElement('p');
+            p.className = type;
+            p.textContent = msg;
+            log.appendChild(p);
+        }
+
+        addLog('Starting tests...', 'info');
+
+        // Test 1: Load app.js and check for errors
+        const script = document.createElement('script');
+        script.src = 'http://127.0.0.1:8000/static/app.js?v=2';
+        script.onload = () => {
+            addLog('✓ app.js loaded successfully', 'success');
+
+            // Check if key functions exist
+            if (typeof switchToModule === 'function') {
+                addLog('✓ switchToModule function exists', 'success');
+            } else {
+                addLog('✗ switchToModule function NOT found', 'error');
+            }
+
+            if (typeof renderView === 'function') {
+                addLog('✓ renderView function exists', 'success');
+            } else {
+                addLog('✗ renderView function NOT found', 'error');
+            }
+
+            if (typeof loadKnowledgeTree === 'function') {
+                addLog('✓ loadKnowledgeTree function exists', 'success');
+            } else {
+                addLog('✗ loadKnowledgeTree function NOT found', 'error');
+            }
+
+            // Check ModuleConfig
+            if (typeof ModuleConfig !== 'undefined') {
+                addLog('✓ ModuleConfig exists with ' + ModuleConfig.length + ' modules', 'success');
+                ModuleConfig.forEach(m => {
+                    addLog('  - Module: ' + m.id + ' (' + m.label + ')', 'info');
+                });
+            } else {
+                addLog('✗ ModuleConfig NOT found', 'error');
+            }
+        };
+        script.onerror = () => {
+            addLog('✗ Failed to load app.js', 'error');
+        };
+
+        // Capture console errors
+        window.addEventListener('error', (e) => {
+            addLog('✗ JavaScript Error: ' + e.message + ' at ' + e.filename + ':' + e.lineno, 'error');
+        });
+
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

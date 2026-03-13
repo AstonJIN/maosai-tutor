@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aha Tutor</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <link rel="stylesheet" href="/static/app.css" />
+    <!-- MathJax -->
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- 1. Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="brand-mark">A</div>
+                <div class="workspace-dropdown">
+                    Aha <i data-lucide="chevron-down" size="16"></i>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="global-search">
+                    <i data-lucide="search" class="search-icon" size="18"></i>
+                    <input type="text" class="search-input" placeholder="Try searching “insights” / 历史 / 知识点 / 项目">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-btn" title="Menu"><i data-lucide="layout-grid" size="18"></i></button>
+                <div class="avatar-btn" title="Profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User"
+                        style="width:28px; border-radius:50%;">
+                </div>
+                <button class="primary-circle-btn" title="New"><i data-lucide="plus" size="20"></i></button>
+            </div>
+        </header>
+
+        <!-- 2. Main Layout -->
+        <div class="main-layout">
+
+            <!-- A. Left Nav -->
+            <nav class="left-nav">
+                <!-- Icon Rail -->
+                <div class="icon-rail">
+                    <div class="rail-item active" title="Overview" id="rail_overview"><i data-lucide="home"
+                            size="20"></i></div>
+                    <div class="rail-item" title="Timeline" id="rail_timeline"><i data-lucide="clock" size="20"></i>
+                    </div>
+                    <div class="rail-item" title="Insights" id="rail_insights"><i data-lucide="bar-chart-2"
+                            size="20"></i></div>
+                    <div class="rail-item" title="Editor" id="rail_editor"><i data-lucide="pencil" size="20"></i></div>
+                    <div class="rail-item" title="Knowledge" id="rail_knowledge"><i data-lucide="book-open"
+                            size="20"></i></div>
+                    <div class="divider"></div>
+                    <div class="rail-item" title="Fast Pass (Short-term)" id="rail_fast_pass"><i data-lucide="zap"
+                            size="20"></i></div>
+                    <div class="rail-item" title="Deep Study (Long-term)" id="rail_deep_research"><i
+                            data-lucide="microscope" size="20"></i></div>
+
+                    <div class="rail-bottom">
+                        <div class="rail-item" title="Support"><i data-lucide="message-square" size="20"></i></div>
+                        <div class="rail-item" title="Settings" id="rail_settings"><i data-lucide="settings" size="20"></i></div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Panel Content (Dynamic) -->
+                <div class="sidebar-panel" id="dynamicSidebar">
+                    <!-- Injected by JS based on active module -->
+                </div>
+            </nav>
+
+            <!-- B. Main Area -->
+            <main class="main-area">
+
+                <!-- Top Context Row -->
+                <div class="top-context-row">
+                    <div class="pill-chips">
+                        <div class="pill-chip active" style="background:var(--text); color:var(--bg);">Aha</div>
+                        <div class="pill-chip">Math</div>
+                        <div class="pill-chip">Physics</div>
+                        <div class="pill-chip">Chem</div>
+                        <div class="pill-chip" title="Toggle Dark/Light" id="themeToggle"
+                            style="margin-left: 12px; border-style:dashed;">🌗 Theme</div>
+                    </div>
+
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <span style="font-size:13px; font-weight:600;">Timeframe</span>
+                        <select style="background:transparent; border:none; font-size:13px; color:var(--muted);">
+                            <option>本周 (Oct 1 - Oct 7)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Mode Container -->
+                <div class="mode-container">
+
+                    <!-- Dynamic Module Content Area -->
+                    <div class="welcome-mode" id="welcomeMode">
+                        <div id="dynamicMainContent" class="dashboard-content">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- 2. Chat Mode (Split View) -->
+                    <div class="chat-mode" id="chatMode">
+                        <div class="chat-split-view">
+                            <!-- Left: Chat Stream -->
+                            <div class="chat-pane" id="chatPane">
+                                <div class="chat-messages" id="chatMessages">
+                                    <!-- Messages injected here -->
+                                    <div style="display:flex; gap:12px;">
+                                        <div
+                                            style="width:36px; height:36px; background:var(--accent); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white;">
+                                            A</div>
+                                        <div
+                                            style="background:var(--surface); padding:12px 16px; border-radius:12px; max-width:85%; line-height:1.5;">
+                                            你好！我是 Aha Tutor。我们开始学习吧。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Visualization -->
+                            <div class="viz-pane" id="vizPane">
+                                <div class="viz-header">
+                                    <span style="font-weight:600;" id="viewTitle">Concept View</span>
+                                    <div style="display:flex; gap:8px;">
+                                        <button class="icon-btn" style="width:32px; height:32px;" title="Reset"><i
+                                                data-lucide="refresh-cw" size="14"></i></button>
+                                        <button class="icon-btn" style="width:32px; height:32px;" id="closeVizBtn"
+                                            title="Close"><i data-lucide="x" size="14"></i></button>
+                                    </div>
+                                </div>
+                                <div class="viz-content">
+                                    <!-- Controls Overlay -->
+                                    <div id="viewControls"
+                                        style="position:absolute; top:20px; left:20px; width:220px; max-height:80%; overflow-y:auto; background:rgba(255,255,255,0.8); backdrop-filter:blur(10px); padding:16px; border-radius:16px; border:1px solid var(--border); z-index:10;">
+                                        <!-- Controls injected here -->
+                                        <div style="font-size:12px; color:var(--muted);">No active parameters</div>
+                                    </div>
+                                    <!-- Plotly Div -->
+                                    <div id="plotlyDiv" style="width:100%; height:100%;"></div>
+                                </div>
+                            </div>
+                            <!-- Lab Overlay (Moved Outside VizPane) -->
+                            <div id="labOverlay" class="lab-overlay"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Global Input Dock -->
+                <!-- Transitions between "welcome state" (centered bottom) to "chat state" (bottom left of chat pane) via CSS classes on body -->
+                <div class="input-dock">
+                    <div class="dock-pill">
+                        <i data-lucide="sparkles" size="18" style="color:var(--accent); margin-right:8px;"></i>
+                        <input type="text" class="dock-input" id="mainInput"
+                            placeholder="Ask about math, physics, or concepts...">
+                        <button class="dock-btn secondary" id="cameraBtn" title="拍照上传题目"><i data-lucide="camera"
+                                size="20"></i></button>
+                        <button class="dock-btn" id="sendBtn"><i data-lucide="arrow-up" size="20"></i></button>
+                        <input type="file" id="ocrInput" accept="image/*" capture="environment" style="display:none;">
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- AI Chat Popup -->
+    <div class="chat-toggle-btn" id="chatToggleBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+    <div class="ai-chat-popup" id="aiChatPopup">
+        <div class="ai-chat-header">
+            <div class="ai-chat-header-title">
+                <div class="ai-chat-header-icon">A</div>
+                <span>Aha Tutor</span>
+            </div>
+            <button class="ai-chat-close" id="aiChatClose">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="ai-chat-message ai">
+                <div class="ai-chat-message-avatar">A</div>
+                <div class="ai-chat-message-content">你好！我是 Aha Tutor。有什么可以帮你的吗？</div>
+            </div>
+        </div>
+        <div class="ai-chat-footer">
+            <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="输入问题...">
+            <button class="ai-chat-send" id="aiChatSend">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Init Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Visualization Utils Library -->
+    <script src="/static/viz-utils.js"></script>
+    <script src="/static/app.js?v=2"></script>
+</body>
+
+</html>
